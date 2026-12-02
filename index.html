@@ -669,6 +669,26 @@
     .hc-arow{grid-template-columns:120px 1fr 30px}
     .hc-send{grid-template-columns:1fr}
   }
+  /* ---- Data security (Dec 2, 2026) ---- */
+  .eng-trust{display:flex;align-items:flex-start;gap:8px;font-size:.86rem;color:#2b3a4e;margin:0 0 18px;line-height:1.45}
+  .eng-trust svg{flex:none;width:16px;height:16px;margin-top:2px;stroke:#3E8E1E}
+  .eng-trust a{color:#3E8E1E;font-weight:700;white-space:nowrap}
+  section.secure{background:#0b1628;border-top:1px solid var(--line)}
+  .sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .sec-tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
+  .sec-tile .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px;
+    background:linear-gradient(140deg,rgba(69,174,224,.18),rgba(141,198,63,.18));border:1px solid var(--line-bright)}
+  .sec-tile .ic svg{width:21px;height:21px;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .sec-tile h3{font-size:1.08rem;margin-bottom:8px;color:#fff}
+  .sec-tile p{color:var(--muted);font-size:.95rem;line-height:1.55}
+  .sec-callout{margin-top:28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;
+    border:1px solid rgba(242,169,59,.45);background:rgba(242,169,59,.08);border-radius:16px;padding:26px 28px}
+  .sec-callout h3{color:var(--amber-2);font-size:1.12rem;margin-bottom:6px}
+  .sec-callout p{color:#c4d2e3;font-size:.96rem;line-height:1.55}
+  .sec-callout a.btn-sec{display:inline-flex;font-weight:700;padding:12px 18px;border-radius:10px;background:var(--amber);color:#1a1204;white-space:nowrap}
+  .sec-fine{margin-top:16px;font-size:.8rem;color:#7d94b0;text-align:center}
+  @media(max-width:960px){.sec-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.sec-grid{grid-template-columns:1fr}.sec-callout{grid-template-columns:1fr}.sec-callout a.btn-sec{justify-self:start}}
 </style>
 
 
@@ -1102,12 +1122,40 @@
           <div class="eng-term">Built on your data · scoped per project</div>
           <p>The tools that keep the system running after we leave. We build them around how your plant actually works, then train your team to own them.</p>
           <ul><li><span><b>North Plant Floor</b>: all-in-one plant floor software for live flow and OEE, maintenance, quality and reports</span></li><li><span><b>CAPAX</b>: capital program proposals, financial cases and approvals in one place</span></li><li><span><b>North Plant Crew Planner</b>: vacation planning by line, with accrual, seniority bids and approvals that won't leave a line short</span></li><li><span><b>RCA &amp; CAPA</b>: root cause analysis and corrective actions, assigned to owners and tracked to close, with decks for the team and management</span></li><li><span><b>Forecasting</b>: demand and capacity forecasts your planners can trust</span></li><li><span><b>Program development</b>: custom business programs, dashboards and reports built for your operation</span></li></ul>
+          <p class="eng-trust"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Your data is stored in Canada on SOC 2 Type II audited infrastructure. <a href="#security">How we protect it →</a></span></p>
           <div class="dp-box"><b>Now taking design partners.</b> A few plants get early access and partner pricing in return for regular feedback.</div>
           <div class="eng-ctas"><a class="eng-cta" href="#contact">See it on your data →</a><a class="eng-cta dp-cta" href="#contact" data-msg="We'd like to be a design partner for North Plant software. Tools we're interested in: ">Become a design partner →</a></div>
         </div>
       </div>
 
     </div>
+  </div>
+</section>
+
+
+<section class="secure" id="security">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Data security</span>
+      <h2>Your plant’s data stays <span class="grad">safe and in Canada.</span></h2>
+      <p>Every tool we build, from CAPAX to Forecast Studio and North Plant Floor, runs on enterprise-grade cloud infrastructure that is independently audited every year, the same standard large companies ask of their software vendors. Here is what that means in plain terms.</p>
+    </div>
+    <div class="sec-grid">
+      <div class="sec-tile reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Stored in Canada</h3><p>Your plant data and files are stored in a Montréal data centre. Nothing about your operation is kept on a laptop or in a spreadsheet on someone’s desktop.</p></div>
+      <div class="sec-tile reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>SOC 2 Type II audited infrastructure</h3><p>Our apps run on hosting providers that pass an independent SOC 2 Type II audit every year. Card payments go through Stripe (PCI DSS Level 1); we never see or store card numbers.</p></div>
+      <div class="sec-tile reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Walled off by company and role</h3><p>Each company’s data is separated inside the database itself, not just hidden on screen. People only see what their role allows, and private drafts stay with their author.</p></div>
+      <div class="sec-tile reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Encrypted, with no passwords to steal</h3><p>Data is encrypted in transit and at rest. Sign-in is by a one-time email link or code, and Enterprise plans can add single sign-on with your Microsoft 365 accounts.</p></div>
+      <div class="sec-tile reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3>You control our access</h3><p>Our team can’t browse your workspace. Your admin grants support access for a set number of days and can withdraw it at any time, and changes are recorded in an audit log.</p></div>
+      <div class="sec-tile reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M18 15v6M15 18h6"/></svg></div><h3>Backed up, and always yours</h3><p>Daily backups protect against mistakes. Export your data whenever you like. If you leave, everything is deleted within 30 days and we confirm it in writing.</p></div>
+    </div>
+    <div class="sec-callout reveal">
+      <div>
+        <h3>Need a SOC 2 report for an IT or vendor review?</h3>
+        <p>Choose our SOC 2 compliance hosting option. Your workspace runs on our provider’s top compliance tier with longer backup history, and we share their SOC 2 Type II report under NDA and help your IT team with their security questionnaire.</p>
+      </div>
+      <a class="btn-sec" href="#contact" data-msg="Our IT team needs security details for a vendor review. Please send your SOC 2 information and security questionnaire answers for: ">Request security details →</a>
+    </div>
+    <p class="sec-fine">SOC 2 Type II and PCI DSS reports are issued to our hosting and payment providers, whose controls our software runs on.</p>
   </div>
 </section>
 
@@ -1210,7 +1258,7 @@
   <div class="container foot-grid">
     <div class="foot-brand"><img src="logo-header.svg" alt="North Plant Consulting" class="foot-logo"><p>Plants run better when the system does.</p></div>
     <nav class="foot-nav" aria-label="Footer">
-      <a href="#services">Services</a><a href="#showcase">The System</a><a href="#builds">Builds</a><a href="#about">About</a><a href="#testimonials">Clients</a><a href="#process">Engagements</a><a href="#health-check">Health Check</a><a href="#contact">Contact</a>
+      <a href="#services">Services</a><a href="#showcase">The System</a><a href="#builds">Builds</a><a href="#about">About</a><a href="#testimonials">Clients</a><a href="#process">Engagements</a><a href="#health-check">Health Check</a><a href="#security">Data security</a><a href="#contact">Contact</a>
     </nav>
     <div class="foot-right">
       <a href="mailto:keith.h@northplantconsulting.com">keith.h@northplantconsulting.com</a>
