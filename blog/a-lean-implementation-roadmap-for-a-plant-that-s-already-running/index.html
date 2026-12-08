@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Lean Implementation Roadmap for a Plant That&#39;s Already Running</title>
+<meta name="description" content="">
+<link rel="canonical" href="https://northplantconsulting.com/blog/a-lean-implementation-roadmap-for-a-plant-that-s-already-running/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="North Plant Consulting">
+<meta property="og:title" content="A Lean Implementation Roadmap for a Plant That&#39;s Already Running">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://northplantconsulting.com/blog/a-lean-implementation-roadmap-for-a-plant-that-s-already-running/">
+<meta property="og:image" content="https://euwpcnaioorzkhmwfnjn.supabase.co/storage/v1/object/public/creative-assets/images/10230c61-77e0-46f1-9f53-1e29c32344cb/1796089249502-icjctwppt08.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1512; --paper:#f6f4ee; --muted:#5b6660; --line:#dcd8cc;
+  --green:#1f8a4c; --green-dark:#14633a; --amber:#f2a516; --dark:#0e1411;
+  --head:'Archivo Black',system-ui,sans-serif; --body:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.7 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--green-dark)}
+.top{background:var(--dark);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px}
+.brand{font-family:var(--head);color:#fff;text-decoration:none;letter-spacing:.01em;font-size:18px}
+.top nav a{color:#d9e3dd;text-decoration:none;font-size:15px;margin-left:20px}
+.top nav a:hover{color:var(--amber)}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px;margin:0 auto;padding:0 24px}
+.eyebrow{font:700 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+h1,h2,h3{font-family:var(--head);line-height:1.15;color:var(--ink);font-weight:400}
+.hero{padding:56px 0 24px}
+.hero h1{font-size:clamp(30px,5vw,46px);margin:12px 0 14px}
+.meta{color:var(--muted);font-size:15px}
+.feature{margin:28px 0 8px}
+.feature img{width:100%;height:auto;border-radius:10px;display:block}
+.content{padding:8px 0 48px}
+.content h2{font-size:28px;margin:44px 0 12px}
+.content h3{font-size:21px;margin:32px 0 8px}
+.content img{max-width:100%;height:auto;border-radius:8px}
+.content blockquote{margin:24px 0;padding:4px 20px;border-left:4px solid var(--amber);color:#2b332f}
+.content table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content pre{overflow-x:auto;background:#eceae2;padding:14px;border-radius:8px}
+.cta{background:var(--dark);color:#fff;border-radius:12px;padding:28px;margin:8px 0 56px}
+.cta h2{color:#fff;margin:0 0 8px;font-size:24px}
+.cta p{color:#c9d3cd;margin:0 0 18px}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px}
+.btn:hover{background:var(--green-dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;padding:8px 24px 64px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card:hover{border-color:var(--green)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.card .body{padding:18px 20px 22px}
+.card h2{font-size:20px;margin:6px 0 8px}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.empty{padding:24px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{padding:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.top nav a{white-space:nowrap}
+@media (max-width:640px){.top nav a{margin-left:14px;font-size:14px}.hero{padding-top:36px}.top nav .hc{display:none}.brand{font-size:15px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A Lean Implementation Roadmap for a Plant That's Already Running","description":"","datePublished":"2026-12-08T18:00:02.788Z","dateModified":"2026-12-08T18:00:04.437Z","mainEntityOfPage":"https://northplantconsulting.com/blog/a-lean-implementation-roadmap-for-a-plant-that-s-already-running/","image":["https://euwpcnaioorzkhmwfnjn.supabase.co/storage/v1/object/public/creative-assets/images/10230c61-77e0-46f1-9f53-1e29c32344cb/1796089249502-icjctwppt08.png"],"author":{"@type":"Person","name":"Keith Harasymiw"},"publisher":{"@type":"Organization","name":"North Plant Consulting","url":"https://northplantconsulting.com"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://northplantconsulting.com/">NORTH PLANT CONSULTING</a>
+  <nav><a href="https://northplantconsulting.com/blog/">Insights</a><a class="hc" href="https://northplantconsulting.com/#health-check">Health Check</a><a href="https://northplantconsulting.com/#contact">Get in Touch</a></nav>
+</div></header>
+
+<main>
+  <section class="hero"><div class="narrow">
+    <div class="eyebrow"><a href="https://northplantconsulting.com/blog/" style="color:inherit;text-decoration:none">Insights</a></div>
+    <h1>A Lean Implementation Roadmap for a Plant That&#39;s Already Running</h1>
+    <div class="meta">December 8, 2026 · Keith Harasymiw</div>
+    <figure class="feature"><img src="https://euwpcnaioorzkhmwfnjn.supabase.co/storage/v1/object/public/creative-assets/images/10230c61-77e0-46f1-9f53-1e29c32344cb/1796089249502-icjctwppt08.png" alt="A Lean Implementation Roadmap for a Plant That&#39;s Already Running"></figure>
+  </div></section>
+  <article class="content"><div class="narrow">
+<h1>A Lean Implementation Roadmap for a Plant That's Already Running</h1>
+<p>Most lean guides assume you are starting from scratch. Your plant is already running, with orders to ship and a team that is already busy. The useful question is not how to build a lean system from zero, but which changes to make first, and who owns them.</p>
+<h2>Why a running plant needs a different approach</h2>
+<p>A new plant can design its flow, layout and routines before the first order arrives. A running plant has to change its system while keeping output steady. Big-bang programs stall because the floor cannot stop to learn them.</p>
+<p>That means smaller steps, started where delivery loses the most time, and checked every week against real results.</p>
+<h2>Ranking improvement areas by effect on delivery and cost</h2>
+<p>Start with a list of every known gap in flow, scheduling, staffing, data and daily management. Then rank each one by two questions:</p>
+<ul>
+<li>How much does this gap cost in late orders, rework or lost constraint time?</li>
+<li>How quickly can we close it with the people we have?</li>
+</ul>
+<p>The items at the top of both lists are your roadmap. Items that are costly but slow to fix can wait until the first wins are in place.</p>
+<h2>Choosing the first one or two items for the next 30 days</h2>
+<p>Pick no more than two items for the next 30 days. Fewer items get finished, and finished items build trust on the floor. Good first items often include:</p>
+<ul>
+<li>Protecting constraint time from breaks and changeovers</li>
+<li>Setting release rules so work enters the floor only when it can finish</li>
+<li>Starting an hour-by-hour board for the cell that sets the pace</li>
+</ul>
+<p>Write down what done looks like for each item before you start.</p>
+<h2>Assigning owners and daily checks</h2>
+<p>Every roadmap item needs one named owner, not a team. Give each owner a daily check, a short routine at the board, and a date to report results. When an action slips, the owner says so the same day and proposes a recovery.</p>
+<p>Review the roadmap every week. Close finished items, move the next items up, and retire any change that did not work.</p>
+<h2>Where to go from here</h2>
+<p>For a structured view of where your running plant loses time, read our <a href="https://www.northplantconsulting.com/">operational assessment service</a>. It ends with a prioritized roadmap your team can run. You can also <a href="https://www.northplantconsulting.com/">book a 30-minute sit-down</a> to talk through where to start.</p>
+<h2>The bottom line</h2>
+<p>A running plant does not need a perfect lean program. It needs the right first two changes, clear owners, and a daily check that keeps them moving. Start with the largest cost, and build from there.</p>
+  </div></article>
+  <div class="narrow">
+    <aside class="cta">
+      <h2>Want to see where your plant stands?</h2>
+      <p>Score your operation in 3 minutes, or talk it through with us.</p>
+      <a class="btn" href="https://northplantconsulting.com/#health-check">Take the Plant Health Check →</a>
+    </aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 North Plant Consulting · Surrey, BC</span>
+  <a href="https://northplantconsulting.com/">northplantconsulting.com</a>
+</div></footer>
+</body>
+</html>
